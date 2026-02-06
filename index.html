@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гончарная мастерская №1 в Казани | Gstudia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; line-height: 1.6; color: #333; overflow-x: hidden; }
+        
+        /* Глиняная палитра */
+        :root {
+            --clay-100: #f8f4f0; --clay-200: #e8d9c8; --clay-300: #d4b89f;
+            --clay-400: #b88a6b; --clay-500: #8f5e3f; --clay-600: #6b4532;
+            --clay-700: #4a2e20; --accent: #d97706; --accent-dark: #b45309;
+        }
+        
+        /* Header */
+        header { 
+            position: fixed; top: 0; width: 100%; background: rgba(248,244,240,0.95); 
+            backdrop-filter: blur(10px); z-index: 1000; padding: 1rem 0; 
+            box-shadow: 0 2px 20px rgba(115,82,57,0.1);
+        }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 2rem; }
+        .logo { font-size: 1.8rem; font-weight: 700; color: var(--clay-700); text-decoration: none; }
+        nav ul { display: flex; list-style: none; gap: 2rem; }
+        nav a { color: var(--clay-600); text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: var(--accent); }
+        .cta-btn { background: var(--accent); color: white; padding: 0.8rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s; }
+        .cta-btn:hover { background: var(--accent-dark); transform: translateY(-2px); }
+        .mobile-menu { display: none; flex-direction: column; cursor: pointer; }
+        
+        /* Hero */
+        .hero { 
+            height: 100vh; background: linear-gradient(rgba(139,94,63,0.7), rgba(139,94,63,0.7)), 
+            url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23e8d9c8" width="1200" height="800"/><circle fill="%23d4b89f" cx="200" cy="200" r="100"/><circle fill="%23b88a6b" cx="1000" cy="600" r="150"/></svg>'); 
+            display: flex; align-items: center; justify-content: center; text-align: center; color: white; 
+        }
+        .hero-content h1 { font-size: clamp(3rem, 8vw, 6rem); font-weight: 700; margin-bottom: 1.5rem; }
+        .hero-content p { font-size: 1.5rem; margin-bottom: 2rem; opacity: 0.95; }
+        
+        /* Sections */
+        .section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+        .section-title { font-size: 3rem; text-align: center; color: var(--clay-700); margin-bottom: 4rem; font-weight: 700; }
+        
+        /* Cards Grid */
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 4rem; }
+        .card { 
+            background: white; border-radius: 20px; padding: 2.5rem; box-shadow: 0 20px 60px rgba(115,82,57,0.1); 
+            transition: all 0.4s; border: 1px solid var(--clay-200);
+        }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 30px 80px rgba(115,82,57,0.2); }
+        .card h3 { color: var(--clay-700); font-size: 1.5rem; margin-bottom: 1rem; }
+        .card .price { font-size: 2rem; font-weight: 700; color: var(--accent); margin: 1rem 0; }
+        
+        /* Table */
+        table { width: 100%; border-collapse: collapse; margin: 2rem 0; background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 20px 60px rgba(115,82,57,0.1); }
+        th, td { padding: 1.5rem; text-align: left; border-bottom: 1px solid var(--clay-200); }
+        th { background: var(--clay-200); color: var(--clay-700); font-weight: 600; }
+        
+        /* Gallery */
+        .gallery-grid { 
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem; 
+            padding: 2rem 0; 
+        }
+        .gallery-item { 
+            height: 300px; background: var(--clay-300); border-radius: 15px; 
+            background-size: cover; background-position: center; 
+            cursor: pointer; transition: transform 0.3s; 
+        }
+        .gallery-item:hover { transform: scale(1.05); }
+        
+        /* Form */
+        .form-container { max-width: 600px; margin: 0 auto; background: white; padding: 3rem; border-radius: 20px; box-shadow: 0 20px 60px rgba(115,82,57,0.1); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: var(--clay-700); font-weight: 500; }
+        .form-group input, .form-group select { width: 100%; padding: 1rem; border: 2px solid var(--clay-200); border-radius: 10px; font-size: 1rem; transition: border-color 0.3s; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--accent); }
+        
+        /* Footer */
+        footer { background: var(--clay-700); color: white; padding: 3rem 2rem 1.5rem; text-align: center; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+        .social-links { display: flex; gap: 1rem; justify-content: center; }
+        .social-links a { color: var(--clay-200); font-size: 1.5rem; transition: color 0.3s; }
+        .social-links a:hover { color: var(--accent); }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container { padding: 0 1rem; }
+            nav ul { display: none; }
+            .mobile-menu { display: flex; gap: 0.5rem; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .section { padding: 4rem 1rem; }
+            .section-title { font-size: 2rem; }
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .card, .gallery-item { animation: fadeInUp 0.6s ease forwards; }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="logo">Gstudia</a>
+            <nav>
+                <ul>
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#prices">Цены</a></li>
+                    <li><a href="#gallery">Галерея</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+            <a href="#contacts" class="cta-btn">Записаться</a>
+            <div class="mobile-menu">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- HOME -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Гончарка №1 в Казани</h1>
+            <p>Мастер-классы от 3 лет • Центр города • Для новичков</p>
+            <a href="#contacts" class="cta-btn" style="font-size: 1.3rem; padding: 1.2rem 3rem;">Записаться онлайн</a>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section">
+        <h2 class="section-title">Наши мастер-классы</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <h3>Базовый</h3>
+                <div class="price">1400 ₽</div>
+                <p>1.5 часа • 1-2 изделия • 1 обжиг. Идеально для знакомства с гончаркой.</p>
+                <a href="#contacts" class="cta-btn" style="width: 100%; text-align: center; margin-top: 1rem;">Записаться</a>
+            </div>
+            <div class="card">
+                <h3>Популярный #1</h3>
+                <div class="price">2000 ₽</div>
+                <p>2 обжига • Глазурь • Готовые чашки/вазы для дома. Самый востребованный!</p>
+                <a href="#contacts" class="cta-btn" style="width: 100%; text-align: center; margin-top: 1rem;">Записаться</a>
+            </div>
+            <div class="card">
+                <h3>Роспись</h3>
+                <div class="price">1400 ₽</div>
+                <p>Раскрасьте готовые изделия. Творчество без круга.</p>
+                <a href="#contacts" class="cta-btn" style="width: 100%; text-align: center; margin-top: 1rem;">Записаться</a>
+            </div>
+            <div class="card">
+                <h3>Дни рождения</h3>
+                <div class="price">от 2500 ₽/чел</div>
+                <p>Праздник с лепкой и угощениями. От 6 человек.</p>
+                <a href="#contacts" class="cta-btn" style="width: 100%; text-align: center; margin-top: 1rem;">Записаться</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICES -->
+    <section id="prices" class="section" style="background: var(--clay-100);">
+        <h2 class="section-title">Цены и услуги</h2>
+        <div style="display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center;">
+            <div class="form-container">
+                <h3 style="margin-bottom: 1.5rem; color: var(--clay-700);">Калькулятор цены</h3>
+                <div class="form-group">
+                    <label>Услуга</label>
+                    <select id="service-select">
+                        <option value="1400">Базовый - 1400₽</option>
+                        <option value="2000">Популярный #1 - 2000₽</option>
+                        <option value="1400">Роспись - 1400₽</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Количество гостей</label>
+                    <input type="number" id="guests" min="1" max="20" value="1">
+                </div>
+                <div style="font-size: 2rem; font-weight: 700; color: var(--accent); margin: 1rem 0;">
+                    Итого: <span id="total-price">1400 ₽</span>
+                </div>
+                <a href="#contacts" class="cta-btn" style="width: 100%;">Записаться</a>
+            </div>
+            <div style="flex: 1; min-width: 500px;">
+                <table>
+                    <thead>
+                        <tr><th>Услуга</th><th>Цена/чел</th><th>Что входит</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Базовый МК</td><td>1400 ₽</td><td>1.5ч, 1-2 изделия, 1 обжиг</td><td><a href="#contacts" class="cta-btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Записаться</a></td></tr>
+                        <tr><td>Популярный #1</td><td>2000 ₽</td><td>2 обжига, глазурь, функциональные изделия</td><td><a href="#contacts" class="cta-btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Записаться</a></td></tr>
+                        <tr><td>Абонемент 4 занятия</td><td>4500 ₽</td><td>Экономия 1000₽</td><td><a href="#contacts" class="cta-btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Купить</a></td></tr>
+                        <tr><td>День рождения</td><td>от 2500 ₽</td><td>Горячие напитки + угощения</td><td><a href="#contacts" class="cta-btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Записаться</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="section">
+        <h2 class="section-title">Работы наших гостей</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item" style="background-image: linear-gradient(45deg, var(--clay-400), var(--clay-500));"></div>
+            <div class="gallery-item" style="background-image: linear-gradient(135deg, var(--clay-300), var(--accent));"></div>
+            <div class="gallery-item" style="background-image: linear-gradient(45deg, var(--clay-500), var(--clay-600));"></div>
+            <div class="gallery-item" style="background-image: linear-gradient(90deg, var(--accent), var(--clay-400));"></div>
+            <div class="gallery-item" style="background-image: linear-gradient(225deg, var(--clay-300), var(--clay-500));"></div>
+            <div class="gallery-item" style="background-image: linear-gradient(315deg, var(--accent-dark), var(--clay-400));"></div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="#services" class="cta-btn">Сделайте свою!</a>
+        </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section id="contacts" class="section" style="background: var(--clay-100);">
+        <h2 class="section-title">Запишитесь на мастер-класс</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1000px; margin: 0 auto;">
+            <div class="form-container">
+                <h3>Онлайн-бронирование</h3>
+                <form id="booking-form">
+                    <div class="form-group">
+                        <label>Ваше имя</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон <span style="color: var(--accent);">*</span></label>
+                        <input type="tel" placeholder="+7 (___) ___-__-__" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Услуга</label>
+                        <select required>
+                            <option value="">Выберите мастер-класс</option>
+                            <option>Базовый (1400₽)</option>
+                            <option>Популярный #1 (2000₽)</option>
+                            <option>Роспись (1400₽)</option>
+                            <option>День рождения</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Желаемая дата</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Количество гостей</label>
+                        <input type="number" min="1" max="20" value="1" required>
+                    </div>
+                    <button type="submit" class="cta-btn" style="width: 100%; padding: 1.2rem; font-size: 1.1rem;">Забронировать место</button>
+                </form>
+            </div>
+            <div>
+                <h3 style="color: var(--clay-700); margin-bottom: 1.5rem;">Где нас найти</h3>
+                <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 40px rgba(115,82,57,0.1); height: 300px; margin-bottom: 2rem;">
+                    Карта: Баумана 51, ГУМ 4 этаж
+                </div>
+                <div>
+                    <p style="font-size: 1.1rem; margin-bottom: 1rem;"><strong>📞 +7 (843) 207-35-37</strong></p>
+                    <p style="margin-bottom: 1rem;">🕒 Пн-Вс 11:00-21:00</p>
+                    <p>Слоты: 12:00, 13:30, 16:00, 17:30, 19:00, 20:30</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h4>Gstudia</h4>
+                <p>Гончарная мастерская №1 в Казани</p>
+            </div>
+            <div>
+                <h4>Контакты</h4>
+                <p>Баумана 51, ГУМ 4 эт.</p>
+                <p>+7 (843) 207-35-37</p>
+            </div>
+            <div class="social-links">
+                <a href="#">VK</a>
+                <a href="#">Instagram</a>
+                <a href="#">Telegram</a>
+            </div>
+        </div>
+        <div style="border-top: 1px solid var(--clay-500); padding-top: 1.5rem; opacity: 0.7;">
+            <p>&copy; 2026 Gstudia. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Калькулятор цены
+        document.getElementById('service-select').addEventListener('change', updatePrice);
+        document.getElementById('guests').addEventListener('input', updatePrice);
+        
+        function updatePrice() {
+            const service = parseInt(document.getElementById('service-select').value);
+            const guests = parseInt(document.getElementById('guests').value) || 1;
+            const total = service * guests;
+            document.getElementById('total-price').textContent = total + ' ₽';
+        }
+        
+        // Плавный скролл
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        // Форма отправки
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('✅ Заявка отправлена! Мы свяжемся с вами в течение 15 минут.');
+        });
+    </script>
+</body>
+</html>
